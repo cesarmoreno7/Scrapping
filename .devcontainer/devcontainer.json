@@ -1,0 +1,13 @@
+{
+  "name": "Firecrawl self-host",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 4, "memory": "8gb" },
+  "forwardPorts": [3002],
+  "portsAttributes": {
+    "3002": { "label": "Firecrawl API", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "[ -f .env ] || printf 'PORT=3002\\nHOST=0.0.0.0\\nUSE_DB_AUTHENTICATION=false\\nBULL_AUTH_KEY=cambia-esta-clave\\n' > .env"
+}
